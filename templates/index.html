@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiki, Parsed. — a Python scraping tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <p class="eyebrow">python &middot; requests &middot; beautifulsoup4 &middot; flask</p>
+    <h1>Wiki, Parsed.<button class="edit-link" id="aboutToggle" type="button">[about]</button></h1>
+    <p class="dek">Give it any Wikipedia article — a title, a search phrase, or a full URL —
+      and it fetches the live page, parses the DOM, and pulls out the structured
+      pieces: summary, infobox, sections, links, images.</p>
+    <div class="about-panel" id="aboutPanel" hidden>
+      <p>This isn't calling Wikipedia's API for the content. It requests the
+        rendered HTML and parses it with BeautifulSoup — the OpenSearch
+        endpoint is only used to resolve a loose query to a real title,
+        the same way the Wikipedia search box does.</p>
+      <p>Built as a portfolio project. Source scraper lives in
+        <code>scraper.py</code>.</p>
+    </div>
+  </header>
+
+  <form id="searchForm" class="search-slip" autocomplete="off">
+    <label for="query">Article title or URL</label>
+    <div class="search-row">
+      <input id="query" name="query" type="text" placeholder="e.g. Ada Lovelace" required>
+      <button type="submit" id="submitBtn">Extract</button>
+    </div>
+    <p class="error" id="errorMsg" hidden></p>
+  </form>
+
+  <section class="result" id="result" hidden>
+
+    <div class="result-head">
+      <div class="result-heading">
+        <h2 id="resultTitle"></h2>
+        <a id="resultUrl" class="mono-link" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="stamp" id="stamp">
+        <span class="stamp-label">extracted</span>
+        <span class="stamp-time" id="stampTime"></span>
+      </div>
+    </div>
+
+    <dl class="stats" id="stats"></dl>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="summary" type="button">Summary</button>
+      <button class="tab" data-tab="infobox" type="button">Infobox</button>
+      <button class="tab" data-tab="sections" type="button">Sections</button>
+      <button class="tab" data-tab="links" type="button">Links</button>
+      <button class="tab" data-tab="images" type="button">Images</button>
+    </nav>
+
+    <div class="panel" id="panel-summary">
+      <p id="summaryText"></p>
+      <p class="categories" id="categories"></p>
+    </div>
+
+    <div class="panel" id="panel-infobox" hidden>
+      <dl class="infobox-list" id="infoboxList"></dl>
+    </div>
+
+    <div class="panel" id="panel-sections" hidden>
+      <ol class="outline" id="outlineList"></ol>
+    </div>
+
+    <div class="panel" id="panel-links" hidden>
+      <ul class="link-list" id="linkList"></ul>
+    </div>
+
+    <div class="panel" id="panel-images" hidden>
+      <div class="image-grid" id="imageGrid"></div>
+    </div>
+
+  </section>
+
+  <footer class="foot">
+    <p>Fetches directly from en.wikipedia.org, one page at a time, with a
+      descriptive User-Agent — no bulk crawling.</p>
+  </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
