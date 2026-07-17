@@ -88,3 +88,4 @@ A couple of bullet options, pick what's true for how you built it:
 - If you extend this, Wikipedia's own [REST API](https://en.wikipedia.org/api/rest_v1/)
   is worth knowing about too — this project deliberately parses raw
   HTML instead, since that's the skill being demonstrated.
+# wiki-scraper
